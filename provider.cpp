@@ -2,8 +2,8 @@
 #include <infiltratr/file_providers_v1.h>
 
 namespace {
-// Only the test record belongs to this sample. Never claim a real gzip file.
-constexpr char signature[] = "sample-archive-gzip\n";
+// Accept only the private test record until the file decoder is implemented.
+constexpr char signature[] = "archive-gzip\n";
 constexpr size_t prefix = sizeof signature - 1;
 
 int32_t probe(const InfiltratrFileSourceV1 *source)
@@ -74,8 +74,8 @@ constexpr InfiltratrArchiveProviderV1 make_table()
     InfiltratrArchiveProviderV1 api{};
     api.struct_size = sizeof api;
     api.abi_version = INFILTRATR_ARCHIVE_PROVIDER_ABI;
-    api.id = "sample-archive-gzip";
-    api.name = "gzip sample";
+    api.id = "archive-gzip";
+    api.name = "gzip";
     api.extensions = "";
     api.probe = probe;
     api.open = open_reader;

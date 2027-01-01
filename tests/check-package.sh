@@ -6,7 +6,7 @@ export LC_ALL=C
 cd "$(dirname "$0")/.."
 readonly pkg=infiltrator-archive-gzip version=$(<VERSION)
 readonly directory='/System/Resources/DataTypes/Archives'
-readonly target="$directory/sample-archive-gzip.so"
+readonly target="$directory/archive-gzip.so"
 portable="dist/${pkg}_${version}_amd64.deb"
 run="dist/archive-gzip-$version-native-installer.run"
 work=$(mktemp -d)
